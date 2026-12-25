@@ -27,6 +27,7 @@ module Graphics.Canvas
   , BezierCurve
 
   , getCanvasElementById
+  , fromHTMLCanvasElement
   , getContext2D
   , tryGetContext2D
   , getCanvasWidth
@@ -124,6 +125,7 @@ import Effect.Exception.Unsafe (unsafeThrow)
 import Data.ArrayBuffer.Types (Uint8ClampedArray)
 import Data.Function.Uncurried (Fn3, runFn3)
 import Data.Maybe (Maybe(..))
+import Web.HTML.HTMLCanvasElement (HTMLCanvasElement)
 
 -- | A canvas HTML element.
 foreign import data CanvasElement :: Type
@@ -168,6 +170,9 @@ foreign import getCanvasElementByIdImpl
 -- | Get a canvas element by ID, or `Nothing` if the element does not exist.
 getCanvasElementById :: String -> Effect (Maybe CanvasElement)
 getCanvasElementById elId = runFn3 getCanvasElementByIdImpl elId Just Nothing
+
+-- | Use a canvas element from `web-html` without looking it up by ID.
+foreign import fromHTMLCanvasElement :: HTMLCanvasElement -> CanvasElement
 
 -- | Get the 2D graphics context for a canvas element.
 -- | This assumes the context is available. Use `tryGetContext2D` to handle

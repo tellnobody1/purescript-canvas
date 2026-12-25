@@ -8,6 +8,7 @@ Breaking changes:
 
 New features:
 - Added `tryGetContext2D` to handle unavailable 2D contexts (#98).
+- Added `fromHTMLCanvasElement` to use canvases from `web-html` without an ID (#98).
 
 Bugfixes:
 

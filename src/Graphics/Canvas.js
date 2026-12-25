@@ -38,6 +38,10 @@ export function getCanvasElementByIdImpl(id, Just, Nothing) {
   };
 }
 
+export function fromHTMLCanvasElement(canvas) {
+  return canvas;
+}
+
 export function getContext2D(c) {
   return function () {
     return c.getContext("2d");
