@@ -28,6 +28,7 @@ module Graphics.Canvas
 
   , getCanvasElementById
   , getContext2D
+  , tryGetContext2D
   , getCanvasWidth
   , setCanvasWidth
   , getCanvasHeight
@@ -169,7 +170,21 @@ getCanvasElementById :: String -> Effect (Maybe CanvasElement)
 getCanvasElementById elId = runFn3 getCanvasElementByIdImpl elId Just Nothing
 
 -- | Get the 2D graphics context for a canvas element.
+-- | This assumes the context is available. Use `tryGetContext2D` to handle
+-- | the case where the browser returns `null`.
 foreign import getContext2D :: CanvasElement -> Effect Context2D
+
+foreign import tryGetContext2DImpl
+  :: forall r
+   . Fn3 CanvasElement
+       (Context2D -> r)
+       r
+       (Effect r)
+
+-- | Get the 2D graphics context, or `Nothing` if it is unavailable, for
+-- | example when the canvas already has a different type of context.
+tryGetContext2D :: CanvasElement -> Effect (Maybe Context2D)
+tryGetContext2D canvas = runFn3 tryGetContext2DImpl canvas Just Nothing
 
 -- | Get the canvas width in pixels.
 foreign import getCanvasWidth :: CanvasElement -> Effect Number

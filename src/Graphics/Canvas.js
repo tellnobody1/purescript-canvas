@@ -44,6 +44,13 @@ export function getContext2D(c) {
   };
 }
 
+export function tryGetContext2DImpl(canvas, Just, Nothing) {
+  return function () {
+    var ctx = getContext2D(canvas)();
+    return ctx === null ? Nothing : Just(ctx);
+  };
+}
+
 export function getCanvasWidth(canvas) {
   return function () {
     return canvas.width;

@@ -7,6 +7,7 @@ Notable changes to this project are documented in this file. The format is based
 Breaking changes:
 
 New features:
+- Added `tryGetContext2D` to handle unavailable 2D contexts (#98).
 
 Bugfixes:
 
